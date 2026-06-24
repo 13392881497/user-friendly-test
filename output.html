@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 面试大纲体验工具 - 输出</title>
+  <style>
+    :root{--primary:#3370ff;--primary-bg:#eef4ff;--bg:#f5f6fa;--card:#fff;--line:#dee0e3;--line2:#c9cdd4;--text:#1f2329;--sub:#646a73;--muted:#8f959e;--red:#d83931;--red-bg:#fff1f0;--green:#237804;--green-bg:#edf8f2;--orange:#8a5a00;--orange-bg:#fff7e6;--shadow:0 8px 24px rgba(31,35,41,.06)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;padding-bottom:104px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.72}
+    .topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}.mark{width:28px;height:28px;border-radius:7px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700}
+    .back{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;color:var(--sub);text-decoration:none;display:flex;align-items:center;background:#fff}
+    .page{max-width:1180px;margin:0 auto;padding:28px}
+    .hero{display:flex;justify-content:space-between;gap:20px;margin-bottom:18px}.hero h1{margin:0 0 6px;font-size:24px;line-height:1.35;font-weight:650}.hero p{margin:0;color:var(--sub)}
+    .status{height:24px;padding:0 8px;border-radius:6px;background:var(--green-bg);border:1px solid #b7ebc6;color:var(--green);font-size:12px;display:flex;align-items:center;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:180px minmax(0,860px);gap:18px;justify-content:center;align-items:start}
+    .toc{position:sticky;top:76px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+    .toc a{height:36px;display:flex;align-items:center;padding:0 10px;border-radius:7px;color:var(--sub);text-decoration:none}
+    .toc a.active{background:var(--primary-bg);color:var(--primary);font-weight:600}
+    .content{display:grid;gap:16px}.module{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:28px 36px;scroll-margin-top:76px}
+    .module h2{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:22px;line-height:1.35;font-weight:650}
+    .module h3{margin:22px 0 8px;font-size:15px;line-height:1.5;font-weight:650}.module p{margin:8px 0;color:var(--sub)}
+    .overview{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:14px 18px}.metric{padding:0 18px}.metric+.metric{border-left:1px solid var(--line)}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;margin-top:3px;font-size:14px}
+    .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12px}.must{background:var(--red-bg);border-color:#ffccc7;color:#a8071a}.plus{background:var(--primary-bg);border-color:#adc6ff;color:#1d39c4}.risk{background:var(--orange-bg);border-color:#ffe1a6;color:var(--orange)}.good{background:var(--green-bg);border-color:#b7ebc6;color:var(--green)}
+    .point,.question{padding:16px 0;border-top:1px solid var(--line)}.point:first-of-type,.question:first-of-type{border-top:0;padding-top:0}.row-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.row-title{font-weight:650}
+    .criteria{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px;color:var(--sub)}.criteria strong{color:var(--text)}
+    .risk-line{padding-left:12px;border-left:3px solid #f0b429;color:var(--sub)}
+    .q-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.q-detail{margin-top:12px}.q-detail div{margin-top:10px;color:var(--sub)}.q-detail strong{display:block;color:var(--text)}
+    .adjust{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;width:min(860px,calc(100vw - 56px));display:flex;gap:10px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(31,35,41,.16)}
+    .adjust input{flex:1;height:40px;border:1px solid var(--line2);border-radius:8px;padding:0 12px;font:inherit;outline:none}.adjust input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(51,112,255,.12)}.adjust button{height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--primary);color:#fff;font-weight:600}.footnote{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static;display:flex;gap:8px;overflow:auto}.toc a{white-space:nowrap}.overview,.criteria{grid-template-columns:1fr}.metric{padding:8px 0}.metric+.metric{border-left:0;border-top:1px solid var(--line)}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="mark">AI</div><div>面试大纲体验工具</div></div>
+    <a class="back" href="input.html">返回输入</a>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>推荐算法工程师 - AI 面试大纲</h1>
+        <p>候选人：张某某｜社招｜大纲链接仅对应当前候选人</p>
+      </div>
+      <span class="status">生成完成</span>
+    </section>
+
+    <div class="layout">
+      <nav class="toc" aria-label="页面目录">
+        <a class="active" href="#job">岗位要求</a>
+        <a href="#candidate">候选人摘要</a>
+        <a href="#questions">问题推荐</a>
+      </nav>
+
+      <section class="content">
+        <div class="overview">
+          <div class="metric"><span>岗位考察点</span><strong>4 个必备 / 2 个加分</strong></div>
+          <div class="metric"><span>匹配判断</span><strong>中高匹配，需验证深度</strong></div>
+          <div class="metric"><span>推荐问题</span><strong>按考察点与候选人经历分类</strong></div>
+        </div>
+        <article class="module" id="job">
+          <h2>岗位要求</h2>
+          <p>职位 JD 复制展示在此处，用于让面试官先对齐岗位的职责、要求与本轮面试需要覆盖的能力范围。</p>
+          <h3>岗位考察点</h3>
+          <div class="point">
+            <div class="row-head"><div class="row-title">推荐系统建模能力</div><span class="tag must">必备</span></div>
+            <div class="criteria"><div><strong>Pass：</strong>能清楚拆解目标、特征、召回/排序策略与实验验证。</div><div><strong>Fail：</strong>只描述模型名，无法解释业务收益和决策依据。</div></div>
+          </div>
+          <div class="point">
+            <div class="row-head"><div class="row-title">复杂项目推进能力</div><span class="tag must">必备</span></div>
+            <div class="criteria"><div><strong>Pass：</strong>能说明跨团队协作、风险拆解、里程碑推进方式。</div><div><strong>Fail：</strong>贡献边界模糊，无法复盘关键阻塞处理。</div></div>
+          </div>
+          <div class="point">
+            <div class="row-head"><div class="row-title">工程稳定性意识</div><span class="tag plus">加分项</span></div>
+            <div class="criteria"><div><strong>Pass：</strong>能考虑延迟、可回滚、灰度与监控。</div><div><strong>Fail：</strong>默认模型上线后自然稳定，缺少工程约束意识。</div></div>
+          </div>
+        </article>
+        <article class="module" id="candidate">
+          <h2>候选人摘要</h2>
+          <h3>客观简历总结</h3>
+          <p>候选人近 5 年主要从事推荐算法与增长策略相关工作，经历覆盖内容理解、召回粗排、A/B 实验与线上效果复盘。最近一段经历中承担核心策略 owner 角色，负责从问题定义到效果验收的完整链路。</p>
+          <div class="q-tags"><span class="tag">社招</span><span class="tag">推荐算法</span><span class="tag">业务落地</span></div>
+          <h3>对齐岗位标准的匹配判断</h3>
+          <p>与岗位在推荐系统经验、业务目标拆解和实验闭环方面匹配度较高。本轮建议重点验证其复杂项目中的真实决策深度，以及是否具备跨团队推动能力。</p>
+          <div class="q-tags"><span class="tag good">中高匹配</span><span class="tag risk">需验证深度</span></div>
+          <h3>候选人风险点</h3>
+          <p class="risk-line">从历史面评中得出的风险点：前序面评提示候选人对业务收益归因描述偏笼统，需要追问关键实验的指标口径和决策依据。</p>
+          <p class="risk-line">从简历中得出的风险点：两段项目时间存在重叠，建议确认角色切换与投入比例。</p>
+        </article>
+        <article class="module" id="questions">
+          <h2>问题推荐</h2>
+          <div class="question">
+            <div class="row-title">请选一个你负责最深的推荐策略项目，讲清楚从问题定义到上线验证的全过程。</div>
+            <div class="q-tags"><span class="tag must">推荐系统建模</span><span class="tag">项目经历</span><span class="tag good">首问</span></div>
+            <div class="q-detail">
+              <div><strong>为什么问</strong>验证候选人是否真正承担核心 owner 角色，以及是否能把模型选择、业务目标和实验结果串起来。</div>
+              <div><strong>合格线</strong>能说明业务问题、关键方案、实验设计、线上收益和复盘结论。</div>
+              <div><strong>不合格线</strong>只讲模型或结果，不清楚为什么这样做，也无法解释失败实验。</div>
+              <div><strong>追问方向</strong>如果线上指标和离线指标不一致，你当时怎么判断是否继续推进？</div>
+            </div>
+          </div>
+          <div class="question">
+            <div class="row-title">前序面评提到你对收益归因表达偏笼统，能否展开一次你做归因拆解的具体案例？</div>
+            <div class="q-tags"><span class="tag risk">风险点追问</span><span class="tag must">业务理解</span></div>
+            <div class="q-detail">
+              <div><strong>为什么问</strong>直接验证前序面试风险是否成立。</div>
+              <div><strong>合格线</strong>能拆分人群、渠道、实验周期、干扰因素，并说明结论可信度。</div>
+              <div><strong>不合格线</strong>把整体上涨直接归因于个人策略，缺少控制变量。</div>
+              <div><strong>追问方向</strong>当多个策略同时上线时，你如何判断自己的贡献？</div>
+            </div>
+          </div>
+        </article>
+        <div class="footnote">AI 生成内容可能不准确，请仔细辨别。有反馈或建议，请飞书联系罗惟馨。</div>
+      </section>
+    </div>
+  </main>
+  <form class="adjust" id="adjust">
+    <input aria-label="对话调整大纲" placeholder="输入你希望 AI 怎么调整这份大纲..." />
+    <button type="submit">提交调整</button>
+  </form>
+  <script>
+    const navLinks = [...document.querySelectorAll('.toc a')];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    function setActive(id) {
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
+    }
+    function updateActiveByScroll() {
+      const offset = 120;
+      let current = sections[0]?.id;
+      let bestDistance = Infinity;
+      for (const section of sections) {
+        const distance = Math.abs(section.getBoundingClientRect().top - offset);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          current = section.id;
+        }
+      }
+      if (current) setActive(current);
+    }
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        setActive(link.getAttribute('href').slice(1));
+      });
+    });
+    window.addEventListener('scroll', updateActiveByScroll, { passive: true });
+    window.addEventListener('hashchange', () => {
+      const id = location.hash.slice(1);
+      if (id) setActive(id);
+    });
+    if (location.hash) setActive(location.hash.slice(1));
+    else updateActiveByScroll();
+    document.querySelector('.adjust').addEventListener('submit', event => event.preventDefault());
+  </script>
+</body>
+</html>
